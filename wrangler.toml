@@ -1,0 +1,48 @@
+name = "kpi-dashboard"
+main = "src/index.js"
+compatibility_date = "2025-01-15"
+
+# ---------------------------------------------------------------------------
+# Cache dos números vindos das APIs. Crie com:
+#   npx wrangler kv namespace create KPI_CACHE
+# e cole o id devolvido abaixo.
+# ---------------------------------------------------------------------------
+[[kv_namespaces]]
+binding = "KPI_CACHE"
+id = "COLE_O_ID_AQUI"
+
+[vars]
+# Planilha usada como fallback e para os KPIs que nenhuma API entrega
+SHEET_ID = "1sPyapgbu5tcQiy2BT_uVtbumI7Gyx-IV8gXdW4xOufw"
+
+# Tempo de vida do cache, em minutos
+CACHE_TTL_MIN = "60"
+
+# --- Identificadores públicos por marca ------------------------------------
+# Instagram: ID numérico da conta Business (não o @).
+IG_USER_ID_SBS = ""
+IG_USER_ID_SEM = ""
+IG_USER_ID_NOB = ""
+
+# Facebook: ID numérico da Página.
+FB_PAGE_ID_SBS = ""
+FB_PAGE_ID_SEM = ""
+FB_PAGE_ID_NOB = ""
+
+# YouTube: ID do canal, começa com UC...
+YT_CHANNEL_ID_SBS = ""
+YT_CHANNEL_ID_SEM = ""
+YT_CHANNEL_ID_NOB = ""
+
+# Google Analytics 4: ID numérico da propriedade (não o G-XXXX).
+GA4_PROPERTY_SBS = ""
+GA4_PROPERTY_SEM = ""
+GA4_PROPERTY_NOB = ""
+
+# ---------------------------------------------------------------------------
+# Segredos — nunca colocar neste arquivo. Definir com:
+#   npx wrangler secret put META_TOKEN
+#   npx wrangler secret put YT_API_KEY
+#   npx wrangler secret put GA4_CLIENT_EMAIL
+#   npx wrangler secret put GA4_PRIVATE_KEY
+# ---------------------------------------------------------------------------
